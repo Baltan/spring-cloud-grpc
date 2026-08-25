@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: grpc-consumer
+
+eureka:
+  client:
+    jersey:
+      enabled: false
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+grpc:
+  client:
+    grpc-provider:
+      address: discovery:///grpc-provider
+      negotiation-type: plaintext
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
